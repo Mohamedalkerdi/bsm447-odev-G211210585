@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSavedBreeds } from '../context/SavedBreedsContext';
 import { fetchBreedImages } from '../dogApi';
 
 function BreedPhoto({ uri, label }) {
@@ -95,6 +96,16 @@ function BreedPhotos({ breedName }) {
 export default function BreedDetailScreen({ route }) {
   const breed = route.params?.breed;
   const { bottom } = useSafeAreaInsets();
+  const { saveBreed, removeBreed, isBreedSaved } = useSavedBreeds();
+  const saved = isBreedSaved(breed?.name);
+
+  function toggleSaved() {
+    if (saved) {
+      removeBreed(breed.name);
+    } else {
+      saveBreed(breed);
+    }
+  }
 
   return (
     <ScrollView contentContainerStyle={[styles.container, { paddingBottom: 20 + bottom }]}>
@@ -103,6 +114,15 @@ export default function BreedDetailScreen({ route }) {
           <View style={styles.card}>
             <Text accessibilityRole="header" style={styles.name}>{breed.name}</Text>
             <Text style={styles.count}>Alt ırk sayısı: {breed.subBreedCount}</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={toggleSaved}
+              style={({ pressed }) => [styles.saveButton, saved && styles.savedButton, pressed && styles.savePressed]}
+            >
+              <Text style={[styles.saveText, saved && styles.savedText]}>
+                {saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+              </Text>
+            </Pressable>
             <Text accessibilityRole="header" style={[styles.heading, styles.subBreedHeading]}>
               Alt Irklar
             </Text>
@@ -151,6 +171,30 @@ const styles = StyleSheet.create({
     color: '#48594F',
     fontSize: 15,
     marginTop: 6,
+  },
+  saveButton: {
+    minHeight: 44,
+    justifyContent: 'center',
+    marginTop: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: '#276453',
+  },
+  savedButton: {
+    backgroundColor: '#E2EDE5',
+  },
+  savePressed: {
+    opacity: 0.8,
+  },
+  saveText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  savedText: {
+    color: '#182D25',
   },
   heading: {
     color: '#182D25',

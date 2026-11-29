@@ -11,8 +11,9 @@
 - [x] `TextInput` ile ırk adına göre anlık, büyük/küçük harfe duyarsız arama yap. Sorgunun başındaki ve sonundaki boşlukları yok say. Eşleşme yoksa “Sonuç bulunamadı” göster ve alan temizlenince tüm E–K ırklarını listele.
 - [x] **Navigasyon.** Liste ve Kaydedilenler için React Navigation Bottom Tab kullan. Detay ekranını sekmelerin üstündeki Native Stack üzerinden aç ve seçilen kaydı `route.params` ile al. Liste'ye dönünce arama durumunu koru.
 - [x] **Detay.** `https://dog.ceo/api/breed/{ırk}/images/random/3` adresinden üç rastgele fotoğraf iste ve kaydırılabilir galeride göster. Irkın adını, alt ırk sayısını ve alt ırk adlarını göster. Yükleme, hata ve yeniden deneme durumlarını yönet.
-- [ ] Detay ekranına “Kaydet / Kaydedilenlerden çıkar” düğmesini ekle.
-- [ ] **Kaydedilenler.** Kaydedilen ırkları AsyncStorage ile sakla ve uygulamayı tamamen kapatıp açtıktan sonra doğrula.
+- [x] Detay ekranındaki “Kaydet / Kaydedilenlerden çıkar” düğmesini ortak kaydedilenler listesine bağla. Irk adına göre yinelenen kayıtları önle.
+- [x] **Kaydedilenler.** Bellekteki kayıtları `FlatList` ile göster. Satırdan Detay'ı aç, “Çıkar” ile kaydı kaldır ve liste boşken “Henüz kayıt yok” göster.
+- [ ] Kaydedilen ırkları AsyncStorage ile sakla ve uygulamayı tamamen kapatıp açtıktan sonra doğrula.
 - [ ] **Ek kural 4.** Kaydedilenlerden çıkarmadan önce `Alert` ile “Emin misiniz?” sor. “Vazgeç” kaydı korur, “Çıkar” kaydı siler. İki sonucu da uygulamayı yeniden açarak kontrol et.
 - [ ] `app.json` içinde özgün uygulama adı ve simgesi kullan. Kontrol cihazındaki Expo Go sürümüyle SDK uyumunu doğrula ve kontrol öncesinde `npx expo-doctor` çalıştır.
 - [ ] `eas build -p android --profile preview` ile APK üret ve Android telefona veya emülatöre kur. iPhone ile sunum yapılacaksa da APK'yı üret ve README'ye bağlantısını ekle.
@@ -23,7 +24,7 @@
 
 ## Uygulama yapısı
 
-`index.js` Expo giriş noktasıdır. `App.js`, güvenli alan sağlayıcısını ve `src/navigation/AppNavigator.js` içindeki gezinme yapısını açar. Native Stack, alt sekmeleri ve Detay ekranını içerir. Liste, ırk nesnesini Detay'a `route.params.breed` üzerinden iletir. `src/dogApi.js`, liste ve fotoğraf isteklerini doğrular ve E–K filtresini uygular. Detay, alt ırkları gelen ırk nesnesinden okur ve fotoğrafları ayrı bir istekle yükler. Önceki ekranın fotoğraf isteği geç sonuçlanırsa açık olan ekranı güncellemez. Arama durumu Liste ekranında kalır. Kaydedilen ırklar, ilgili ekranların erişebileceği ortak React durumunda tutulacak ve uygulama açılırken AsyncStorage'dan yüklenecek.
+`index.js` Expo giriş noktasıdır. `App.js`, gezinme yapısını güvenli alan ve `SavedBreedsProvider` ile sarmalar. `src/navigation/AppNavigator.js` içindeki Native Stack, alt sekmeleri ve Detay ekranını içerir. Liste ve Kaydedilenler, Detay'a ırk nesnesini `route.params.breed` üzerinden iletir. `src/dogApi.js`, liste ve fotoğraf isteklerini doğrular ve E–K filtresini uygular. Detay, alt ırkları gelen ırk nesnesinden okur ve fotoğrafları ayrı bir istekle yükler. Önceki ekranın fotoğraf isteği geç sonuçlanırsa açık olan ekranı güncellemez. Arama durumu Liste ekranında kalır. `src/context/SavedBreedsContext.js`, kaydedilen ırkları bellekte tutar ve güncellemeleri Detay ile Kaydedilenler'e iletir.
 
 ## Önerilen çalışma günleri
 
@@ -36,11 +37,14 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 3 | 26 Kasım | `TextInput` araması ve liste tasarımı. Expo Go'da harf farkını, kısmi eşleşmeyi, boşlukları, boş sonucu ve listeyi geri getirmeyi doğrula. |
 | 4 | 27 Kasım | Expo uyumluluk güncellemesi, Bottom Tab ve Native Stack. Android Expo Go'da Detay parametrelerini, geri dönüşü ve sekmeler arasında Liste durumunu doğrula. |
 | 5 | 28 Kasım | Detayda üç rastgele fotoğraf ve alt ırk listesi. Android Expo Go'da Hound, Greyhound ve Husky ile doğrulandı. |
-| 6 | 4 Aralık | Kaydet düğmesi, Kaydedilenler ekranı ve AsyncStorage. Uygulamayı kapatıp aç ve kaydı kontrol et. |
-| 7 | 6 Aralık | Kaydedilenlerden çıkarma onayı. Vazgeçme ve onaylama sonuçlarını doğrula. |
-| 8 | 8 Aralık | Özgün uygulama adı ve simgesi. Telefon veya emülatörde ekranları gözden geçir. |
-| 9 | 10 Aralık | EAS `preview` yapılandırması, APK üretimi ve APK'nın kurulum testi. |
-| 10 | 12 Aralık | Üç ekran görüntüsü, demo videosu ve APK bağlantısıyla README'yi tamamla. Bağlantıları kontrol et. |
+| 6 | 29 Kasım | Ortak kaydedilen ırklar durumu, Detay'da kaydetme ve çıkarma, Kaydedilenler listesi. |
+| 7 | 30 Kasım | AsyncStorage ile kalıcı kayıt. Uygulamayı kapatıp aç ve kayıtları kontrol et. |
+| 8 | 1 Aralık | Ek kural 4 için çıkarma onayı. Vazgeçme ve onaylama sonuçlarını doğrula. |
+| 9 | 2 Aralık | Üç ekranın testleri ve hata durumlarının gözden geçirilmesi. |
+| 10 | 3 Aralık | Son arayüz düzenlemeleri, özgün uygulama adı ve simgesi. |
+| 11–13 | 4–6 Aralık | EAS `preview` ile APK üretimi, kurulum testi, üç ekran görüntüsü, demo videosu, README bağlantıları ve teslim ZIP'i. |
+
+Gün 6'da kayıtlar uygulama yeniden başlatıldığında sıfırlanır. Çıkarma iki ekranda da hemen uygulanır. Ek kural 4'ün onay akışı Gün 8'de tamamlanacak.
 
 13–14 Aralık günlerini teslim ZIP'ini doğrulamak, kurulum ve yeniden başlatma testini tekrarlamak ve Ek 3 görevleriyle prova yapmak için kullan. Provaları geçici bir dalda yap veya prova değişikliklerini teslim sürümüne eklemeden geri al.
 
@@ -50,3 +54,9 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 - Uçak modunda fotoğraf isteği hata mesajı verdi ve ırk bilgisi görünür kaldı. Bağlantı geri geldiğinde “Tekrar dene” üç fotoğrafı yükledi. Tek fotoğraf için HTTP 404 denemesinde diğer iki fotoğraf görüntülendi.
 - Geciktirilen Hound yanıtı, Greyhound açıldıktan sonra geldiğinde galeriyi değiştirmedi. Geri dönüşte ve sekme değişiminde arama korundu. E–K listesi, `FlatList` kaydırma, büyük/küçük harf ve boşluklardan bağımsız arama, boş sonuç ve aramayı temizleme doğrulandı.
 - `npx expo-doctor` 20/20 kontrolden geçti. `npx expo install --check` bağımlılıkların uyumlu olduğunu doğruladı.
+
+## Gün 6 doğrulaması
+
+- Android emülatöründe Expo Go `58.0.6` ile Husky, Hound ve Greyhound kaydedildi. Yinelenen Husky kayıtları önlendi. Kaydedilenler'den açılan Hound doğru alt ırkları ve üç fotoğrafı gösterdi.
+- Detay ve Kaydedilenler üzerinden çıkarma işlemleri iki ekrana da yansıdı. Son kayıt çıkarıldığında “Henüz kayıt yok” göründü. Kaydetme ve çıkarma sırasında yeni fotoğraf isteği oluşmadı.
+- E–K filtresi, arama ve geri dönüş doğrulandı. Greyhound için benzetilen fotoğraf isteği hatasından sonra “Tekrar dene” ile üç fotoğraf yüklendi. `npx expo-doctor` 20/20, `npx expo install --check` başarılı.

@@ -1,16 +1,48 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useSavedBreeds } from '../context/SavedBreedsContext';
 
-export default function SavedBreedsScreen() {
+export default function SavedBreedsScreen({ navigation }) {
+  const { savedBreeds, removeBreed } = useSavedBreeds();
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.message}>Henüz kayıt yok</Text>
-    </View>
+    <FlatList
+      data={savedBreeds}
+      keyExtractor={(breed) => breed.name}
+      contentContainerStyle={savedBreeds.length === 0 ? styles.empty : styles.listContent}
+      ListEmptyComponent={<Text style={styles.message}>Henüz kayıt yok</Text>}
+      renderItem={({ item }) => (
+        <View style={styles.row}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => navigation.navigate('Detay', { breed: item })}
+            style={({ pressed }) => [styles.details, pressed && styles.pressed]}
+          >
+            <Text style={styles.name}>{item.name}</Text>
+            <Text style={styles.count}>Alt ırk sayısı: {item.subBreedCount}</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${item.name} kaydını çıkar`}
+            onPress={() => removeBreed(item.name)}
+            style={({ pressed }) => [styles.removeButton, pressed && styles.pressed]}
+          >
+            <Text style={styles.removeText}>Çıkar</Text>
+          </Pressable>
+        </View>
+      )}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  listContent: {
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 16,
+    gap: 8,
+  },
+  empty: {
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
@@ -19,5 +51,45 @@ const styles = StyleSheet.create({
     color: '#48594F',
     fontSize: 16,
     textAlign: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 16,
+    borderWidth: 1,
+    borderColor: '#DCE3DA',
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+  },
+  details: {
+    flex: 1,
+    paddingVertical: 14,
+  },
+  name: {
+    color: '#182D25',
+    fontSize: 18,
+    fontWeight: '600',
+    textTransform: 'capitalize',
+  },
+  count: {
+    color: '#48594F',
+    fontSize: 14,
+    marginTop: 4,
+  },
+  removeButton: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+    borderRadius: 10,
+    backgroundColor: '#E2EDE5',
+  },
+  removeText: {
+    color: '#182D25',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  pressed: {
+    opacity: 0.75,
   },
 });
