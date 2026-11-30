@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import SavedBreedsStatus from '../components/SavedBreedsStatus';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
 import { fetchBreedImages } from '../dogApi';
 
@@ -96,7 +97,7 @@ function BreedPhotos({ breedName }) {
 export default function BreedDetailScreen({ route }) {
   const breed = route.params?.breed;
   const { bottom } = useSafeAreaInsets();
-  const { saveBreed, removeBreed, isBreedSaved } = useSavedBreeds();
+  const { saveBreed, removeBreed, isBreedSaved, storageStatus, storageError } = useSavedBreeds();
   const saved = isBreedSaved(breed?.name);
 
   function toggleSaved() {
@@ -114,15 +115,22 @@ export default function BreedDetailScreen({ route }) {
           <View style={styles.card}>
             <Text accessibilityRole="header" style={styles.name}>{breed.name}</Text>
             <Text style={styles.count}>Alt ırk sayısı: {breed.subBreedCount}</Text>
-            <Pressable
-              accessibilityRole="button"
-              onPress={toggleSaved}
-              style={({ pressed }) => [styles.saveButton, saved && styles.savedButton, pressed && styles.savePressed]}
-            >
-              <Text style={[styles.saveText, saved && styles.savedText]}>
-                {saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
-              </Text>
-            </Pressable>
+            {storageStatus === 'ready' && (
+              <Pressable
+                accessibilityRole="button"
+                onPress={toggleSaved}
+                style={({ pressed }) => [styles.saveButton, saved && styles.savedButton, pressed && styles.savePressed]}
+              >
+                <Text style={[styles.saveText, saved && styles.savedText]}>
+                  {saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+                </Text>
+              </Pressable>
+            )}
+            {(storageStatus !== 'ready' || storageError !== '') && (
+              <View style={styles.storageFeedback}>
+                <SavedBreedsStatus />
+              </View>
+            )}
             <Text accessibilityRole="header" style={[styles.heading, styles.subBreedHeading]}>
               Alt Irklar
             </Text>
@@ -195,6 +203,9 @@ const styles = StyleSheet.create({
   },
   savedText: {
     color: '#182D25',
+  },
+  storageFeedback: {
+    marginTop: 12,
   },
   heading: {
     color: '#182D25',

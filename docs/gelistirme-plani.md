@@ -12,8 +12,8 @@
 - [x] **Navigasyon.** Liste ve Kaydedilenler için React Navigation Bottom Tab kullan. Detay ekranını sekmelerin üstündeki Native Stack üzerinden aç ve seçilen kaydı `route.params` ile al. Liste'ye dönünce arama durumunu koru.
 - [x] **Detay.** `https://dog.ceo/api/breed/{ırk}/images/random/3` adresinden üç rastgele fotoğraf iste ve kaydırılabilir galeride göster. Irkın adını, alt ırk sayısını ve alt ırk adlarını göster. Yükleme, hata ve yeniden deneme durumlarını yönet.
 - [x] Detay ekranındaki “Kaydet / Kaydedilenlerden çıkar” düğmesini ortak kaydedilenler listesine bağla. Irk adına göre yinelenen kayıtları önle.
-- [x] **Kaydedilenler.** Bellekteki kayıtları `FlatList` ile göster. Satırdan Detay'ı aç, “Çıkar” ile kaydı kaldır ve liste boşken “Henüz kayıt yok” göster.
-- [ ] Kaydedilen ırkları AsyncStorage ile sakla ve uygulamayı tamamen kapatıp açtıktan sonra doğrula.
+- [x] **Kaydedilenler.** Kayıtları `FlatList` ile göster. Satırdan Detay'ı aç, “Çıkar” ile kaydı kaldır ve liste boşken “Henüz kayıt yok” göster.
+- [x] Kaydedilen ırkları AsyncStorage ile sakla. Kayıtları uygulama süreci sonlandırılıp yeniden açıldıktan sonra yükle.
 - [ ] **Ek kural 4.** Kaydedilenlerden çıkarmadan önce `Alert` ile “Emin misiniz?” sor. “Vazgeç” kaydı korur, “Çıkar” kaydı siler. İki sonucu da uygulamayı yeniden açarak kontrol et.
 - [ ] `app.json` içinde özgün uygulama adı ve simgesi kullan. Kontrol cihazındaki Expo Go sürümüyle SDK uyumunu doğrula ve kontrol öncesinde `npx expo-doctor` çalıştır.
 - [ ] `eas build -p android --profile preview` ile APK üret ve Android telefona veya emülatöre kur. iPhone ile sunum yapılacaksa da APK'yı üret ve README'ye bağlantısını ekle.
@@ -24,7 +24,9 @@
 
 ## Uygulama yapısı
 
-`index.js` Expo giriş noktasıdır. `App.js`, gezinme yapısını güvenli alan ve `SavedBreedsProvider` ile sarmalar. `src/navigation/AppNavigator.js` içindeki Native Stack, alt sekmeleri ve Detay ekranını içerir. Liste ve Kaydedilenler, Detay'a ırk nesnesini `route.params.breed` üzerinden iletir. `src/dogApi.js`, liste ve fotoğraf isteklerini doğrular ve E–K filtresini uygular. Detay, alt ırkları gelen ırk nesnesinden okur ve fotoğrafları ayrı bir istekle yükler. Önceki ekranın fotoğraf isteği geç sonuçlanırsa açık olan ekranı güncellemez. Arama durumu Liste ekranında kalır. `src/context/SavedBreedsContext.js`, kaydedilen ırkları bellekte tutar ve güncellemeleri Detay ile Kaydedilenler'e iletir.
+`index.js` Expo giriş noktasıdır. `App.js`, gezinme yapısını güvenli alan ve `SavedBreedsProvider` ile sarmalar. `src/navigation/AppNavigator.js` içindeki Native Stack, alt sekmeleri ve Detay ekranını içerir. Liste ve Kaydedilenler, Detay'a ırk nesnesini `route.params.breed` üzerinden iletir. `src/dogApi.js`, liste ve fotoğraf isteklerini doğrular ve E–K filtresini uygular. Detay, alt ırkları gelen ırk nesnesinden okur ve fotoğrafları ayrı bir istekle yükler. Önceki ekranın fotoğraf isteği geç sonuçlanırsa açık olan ekranı güncellemez. Arama durumu Liste ekranında kalır.
+
+`src/context/SavedBreedsContext.js`, `@bsm447/saved-breeds` anahtarındaki JSON listesini uygulama açılırken okur ve doğrular. İlk okuma tamamlanınca değişikliklere izin verir. Her ekleme ve çıkarma son başarılı kaydı temel alır. AsyncStorage yazmaları sırayla tamamlanır ve ekranlar başarılı yazmadan sonra güncellenir. `src/components/SavedBreedsStatus.js`, iki ekranda yükleme ve hata mesajlarını gösterir.
 
 ## Önerilen çalışma günleri
 
@@ -44,7 +46,7 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 10 | 3 Aralık | Son arayüz düzenlemeleri, özgün uygulama adı ve simgesi. |
 | 11–13 | 4–6 Aralık | EAS `preview` ile APK üretimi, kurulum testi, üç ekran görüntüsü, demo videosu, README bağlantıları ve teslim ZIP'i. |
 
-Gün 6'da kayıtlar uygulama yeniden başlatıldığında sıfırlanır. Çıkarma iki ekranda da hemen uygulanır. Ek kural 4'ün onay akışı Gün 8'de tamamlanacak.
+Çıkarma iki ekranda da geçici olarak hemen uygulanır. Ek kural 4'ün onay akışı Gün 8'de tamamlanacak.
 
 13–14 Aralık günlerini teslim ZIP'ini doğrulamak, kurulum ve yeniden başlatma testini tekrarlamak ve Ek 3 görevleriyle prova yapmak için kullan. Provaları geçici bir dalda yap veya prova değişikliklerini teslim sürümüne eklemeden geri al.
 
@@ -60,3 +62,9 @@ Gün 6'da kayıtlar uygulama yeniden başlatıldığında sıfırlanır. Çıkar
 - Android emülatöründe Expo Go `58.0.6` ile Husky, Hound ve Greyhound kaydedildi. Yinelenen Husky kayıtları önlendi. Kaydedilenler'den açılan Hound doğru alt ırkları ve üç fotoğrafı gösterdi.
 - Detay ve Kaydedilenler üzerinden çıkarma işlemleri iki ekrana da yansıdı. Son kayıt çıkarıldığında “Henüz kayıt yok” göründü. Kaydetme ve çıkarma sırasında yeni fotoğraf isteği oluşmadı.
 - E–K filtresi, arama ve geri dönüş doğrulandı. Greyhound için benzetilen fotoğraf isteği hatasından sonra “Tekrar dene” ile üç fotoğraf yüklendi. `npx expo-doctor` 20/20, `npx expo install --check` başarılı.
+
+## Gün 7 doğrulaması
+
+- Android Expo Go `58.0.6` süreci üç kez sonlandırılıp yeniden başlatıldı. İlk açılışta uçak modunda Husky, Hound ve Greyhound geri geldi. Hound'un Detay ekranı yedi alt ırkı ve kayıtlı düğme durumunu gösterdi. İkinci açılışta Hound silinmiş, diğer iki kayıt yerindeydi. Üçüncü açılışta boş liste korundu.
+- Hızlı ekleme ve çıkarma işlemleri sırayla yazıldı. Yinelenen kayıt eklenmedi. Benzetilen yazma hatasında ekranda Türkçe uyarı göründü ve son başarılı liste korundu. Sağlayıcı denemeleri eksik kayıt, bozuk JSON, geçersiz satır, geciken başlangıç okuması ve yeniden denenebilen okuma hatasını kapsadı.
+- E–K listesi, arama, Detay'a geçiş ve fotoğraf hatasından sonra yeniden deneme doğrulandı. Kaydetme ve çıkarma yeni fotoğraf isteği oluşturmadı. `npx expo-doctor` 20/20, `npx expo install --check` başarılı.

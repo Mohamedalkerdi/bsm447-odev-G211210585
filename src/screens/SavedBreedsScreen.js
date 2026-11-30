@@ -1,14 +1,24 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import SavedBreedsStatus from '../components/SavedBreedsStatus';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
 
 export default function SavedBreedsScreen({ navigation }) {
-  const { savedBreeds, removeBreed } = useSavedBreeds();
+  const { savedBreeds, removeBreed, storageStatus, storageError } = useSavedBreeds();
+
+  if (storageStatus !== 'ready') {
+    return (
+      <View style={styles.empty}>
+        <SavedBreedsStatus />
+      </View>
+    );
+  }
 
   return (
     <FlatList
       data={savedBreeds}
       keyExtractor={(breed) => breed.name}
       contentContainerStyle={savedBreeds.length === 0 ? styles.empty : styles.listContent}
+      ListHeaderComponent={storageError ? SavedBreedsStatus : null}
       ListEmptyComponent={<Text style={styles.message}>Henüz kayıt yok</Text>}
       renderItem={({ item }) => (
         <View style={styles.row}>
@@ -45,6 +55,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 12,
     padding: 20,
   },
   message: {

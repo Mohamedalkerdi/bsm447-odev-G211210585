@@ -7,7 +7,7 @@ Sakarya Üniversitesi, Mobil Uygulama Geliştirme dönem ödevi.
 | Öğrenci numarası | `G211210585` |
 | Konu ve varyant | K33-b · E–K ile başlayan köpek ırkları |
 | Ek kural | 4 · Silerken onay |
-| Kalıcı veri yöntemi | AsyncStorage (30 Kasım için planlandı) |
+| Kalıcı veri yöntemi | AsyncStorage `2.2.0` |
 | Teslim | 15 Aralık 2026, 23.59 · OBİS |
 
 Liste, uygulama açıldığında Dog CEO API'sinden E–K ile başlayan köpek ırklarını alır. Her satırda ırk adı ve alt ırk sayısı görünür. Arama yazdıkça listeyi süzer, büyük/küçük harfi ve sorgunun başındaki veya sonundaki boşlukları yok sayar. Arama alanı temizlendiğinde tüm E–K ırkları yeniden görünür.
@@ -18,7 +18,11 @@ Gün 5'te Detay ekranı, seçilen ırkın adını, alt ırk sayısını ve “Al
 
 Gün 6'da Detay'dan bir ırk kaydedilebilir veya kayıttan çıkarılabilir. Kaydedilenler ekranı her kaydın adını ve alt ırk sayısını gösterir. Bir kayıt “Çıkar” düğmesiyle silinebilir. Liste boşken “Henüz kayıt yok” görünür.
 
-Bu sürümde kayıtlar bellekte tutulur ve uygulama yeniden başlatıldığında sıfırlanır. Çıkarma işlemi geçici olarak hemen uygulanır. Ek kural 4 için onay 1 Aralık'ta eklenecek.
+Gün 7'de ırk adı, alt ırklar ve alt ırk sayısı `@bsm447/saved-breeds` anahtarıyla cihazda saklanır. Uygulama yeniden açıldığında Kaydedilenler ve kayıtlı ırk bilgileri çevrimdışı da kullanılabilir. Fotoğraflar Dog CEO üzerinden yüklenir.
+
+Kaydetme ve çıkarma düğmeleri kayıtlar yüklendikten sonra görünür. Yazma tamamlanınca ekranlar güncellenir. Bir depolama hatasında ekranda Türkçe bir hata mesajı görünür. Çıkarma işlemi geçici olarak hemen uygulanır. Ek kural 4 için onay 1 Aralık'ta eklenecek.
+
+Android emülatöründe uygulama süreci üç kez tamamen sonlandırılıp yeniden açıldı. Kayıtların çevrimdışı açılması, bir kaydın silinmesi ve boş listenin korunması doğrulandı.
 
 Uygulama gereksinimleri ve geliştirme takvimi [geliştirme planında](docs/gelistirme-plani.md) yer alır.
 
