@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import SavedBreedsStatus from '../components/SavedBreedsStatus';
+import { confirmBreedRemoval } from '../confirmBreedRemoval';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
 import { fetchBreedImages } from '../dogApi';
 
@@ -102,7 +103,7 @@ export default function BreedDetailScreen({ route }) {
 
   function toggleSaved() {
     if (saved) {
-      removeBreed(breed.name);
+      confirmBreedRemoval(breed.name, removeBreed);
     } else {
       saveBreed(breed);
     }

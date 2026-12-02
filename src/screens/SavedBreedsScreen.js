@@ -1,5 +1,6 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import SavedBreedsStatus from '../components/SavedBreedsStatus';
+import { confirmBreedRemoval } from '../confirmBreedRemoval';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
 
 export default function SavedBreedsScreen({ navigation }) {
@@ -33,7 +34,7 @@ export default function SavedBreedsScreen({ navigation }) {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={`${item.name} kaydını çıkar`}
-            onPress={() => removeBreed(item.name)}
+            onPress={() => confirmBreedRemoval(item.name, removeBreed)}
             style={({ pressed }) => [styles.removeButton, pressed && styles.pressed]}
           >
             <Text style={styles.removeText}>Çıkar</Text>

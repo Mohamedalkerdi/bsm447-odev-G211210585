@@ -20,9 +20,11 @@ Gün 6'da Detay'dan bir ırk kaydedilebilir veya kayıttan çıkarılabilir. Kay
 
 Gün 7'de ırk adı, alt ırklar ve alt ırk sayısı `@bsm447/saved-breeds` anahtarıyla cihazda saklanır. Uygulama yeniden açıldığında Kaydedilenler ve kayıtlı ırk bilgileri çevrimdışı da kullanılabilir. Fotoğraflar Dog CEO üzerinden yüklenir.
 
-Kaydetme ve çıkarma düğmeleri kayıtlar yüklendikten sonra görünür. Yazma tamamlanınca ekranlar güncellenir. Bir depolama hatasında ekranda Türkçe bir hata mesajı görünür. Çıkarma işlemi geçici olarak hemen uygulanır. Ek kural 4 için onay 1 Aralık'ta eklenecek.
+Kaydetme ve çıkarma düğmeleri kayıtlar yüklendikten sonra görünür. Yazma tamamlanınca ekranlar güncellenir. Bir depolama hatasında ekranda Türkçe bir hata mesajı görünür.
 
 Android emülatöründe uygulama süreci üç kez tamamen sonlandırılıp yeniden açıldı. Kayıtların çevrimdışı açılması, bir kaydın silinmesi ve boş listenin korunması doğrulandı.
+
+Gün 8'de ek kural 4 için Detay ve Kaydedilenler ekranlarına çıkarma onayı eklendi. “Emin misiniz?” iletişim kutusunda ırk adı görünür. “Vazgeç” veya kutuyu kapatmak kaydı korur. “Çıkar” onaylandığında kayıt, AsyncStorage yazması başarılı olunca listeden kaldırılır. İki ekrandaki iptal ve onay sonuçları Android Expo Go süreci tamamen sonlandırılıp yeniden açılarak doğrulandı.
 
 Uygulama gereksinimleri ve geliştirme takvimi [geliştirme planında](docs/gelistirme-plani.md) yer alır.
 

@@ -14,7 +14,7 @@
 - [x] Detay ekranındaki “Kaydet / Kaydedilenlerden çıkar” düğmesini ortak kaydedilenler listesine bağla. Irk adına göre yinelenen kayıtları önle.
 - [x] **Kaydedilenler.** Kayıtları `FlatList` ile göster. Satırdan Detay'ı aç, “Çıkar” ile kaydı kaldır ve liste boşken “Henüz kayıt yok” göster.
 - [x] Kaydedilen ırkları AsyncStorage ile sakla. Kayıtları uygulama süreci sonlandırılıp yeniden açıldıktan sonra yükle.
-- [ ] **Ek kural 4.** Kaydedilenlerden çıkarmadan önce `Alert` ile “Emin misiniz?” sor. “Vazgeç” kaydı korur, “Çıkar” kaydı siler. İki sonucu da uygulamayı yeniden açarak kontrol et.
+- [x] **Ek kural 4.** Detay ve Kaydedilenler'de kayıttan çıkarmadan önce `Alert` ile “Emin misiniz?” sor ve ırk adını göster. “Vazgeç” kaydı korur, “Çıkar” kaydı siler. İki sonucu da uygulamayı yeniden açarak kontrol et.
 - [ ] `app.json` içinde özgün uygulama adı ve simgesi kullan. Kontrol cihazındaki Expo Go sürümüyle SDK uyumunu doğrula ve kontrol öncesinde `npx expo-doctor` çalıştır.
 - [ ] `eas build -p android --profile preview` ile APK üret ve Android telefona veya emülatöre kur. iPhone ile sunum yapılacaksa da APK'yı üret ve README'ye bağlantısını ekle.
 - [ ] Herkese açık `bsm447-odev-G211210585` deposunda 5 Kasım ile 15 Aralık 2026 arasında en az 10 farklı gerçek günde en az 10 anlamlı commit oluştur. Gerçek commit tarihlerini kullan ve son commit'i teslim saatine kadar gönder. `node_modules` depoya girmez.
@@ -28,9 +28,13 @@
 
 `src/context/SavedBreedsContext.js`, `@bsm447/saved-breeds` anahtarındaki JSON listesini uygulama açılırken okur ve doğrular. İlk okuma tamamlanınca değişikliklere izin verir. Her ekleme ve çıkarma son başarılı kaydı temel alır. AsyncStorage yazmaları sırayla tamamlanır ve ekranlar başarılı yazmadan sonra güncellenir. `src/components/SavedBreedsStatus.js`, iki ekranda yükleme ve hata mesajlarını gösterir.
 
+Detay ve Kaydedilenler, çıkarma işlemi için `src/confirmBreedRemoval.js` içindeki ortak `Alert.alert()` yardımcısını çağırır. Yardımcı işlev, seçilen ırkın adını gösterir ve `removeBreed` işlevini yalnızca “Çıkar” onaylandığında çağırır.
+
 ## Önerilen çalışma günleri
 
 Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğrulanan işi içermeli. Bir gün kayarsa kalan tarihleri teslimden önce yeniden planla.
+
+1 Aralık'ta çalışma yapılmadı. Gün 8, 2 Aralık'a alındı.
 
 | Gün | Tarih | Commit kapsamı ve doğrulama |
 | --- | --- | --- |
@@ -41,14 +45,15 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 5 | 28 Kasım | Detayda üç rastgele fotoğraf ve alt ırk listesi. Android Expo Go'da Hound, Greyhound ve Husky ile doğrulandı. |
 | 6 | 29 Kasım | Ortak kaydedilen ırklar durumu, Detay'da kaydetme ve çıkarma, Kaydedilenler listesi. |
 | 7 | 30 Kasım | AsyncStorage ile kalıcı kayıt. Uygulamayı kapatıp aç ve kayıtları kontrol et. |
-| 8 | 1 Aralık | Ek kural 4 için çıkarma onayı. Vazgeçme ve onaylama sonuçlarını doğrula. |
-| 9 | 2 Aralık | Üç ekranın testleri ve hata durumlarının gözden geçirilmesi. |
-| 10 | 3 Aralık | Son arayüz düzenlemeleri, özgün uygulama adı ve simgesi. |
-| 11–13 | 4–6 Aralık | EAS `preview` ile APK üretimi, kurulum testi, üç ekran görüntüsü, demo videosu, README bağlantıları ve teslim ZIP'i. |
+| 8 | 2 Aralık | Ek kural 4 için iki ekranda da çıkarma onayı. |
+| 9 | 3 Aralık | Üç ekranın regresyon testleri ve hata düzeltmeleri. |
+| 10 | 4 Aralık | Son arayüz düzenlemeleri, özgün uygulama adı ve simgesi. |
+| 11 | 5 Aralık | EAS `preview` ile APK üretimi ve Android kurulum testi. |
+| 12 | 6 Aralık | Üç ekran görüntüsü ve demo videosu. |
+| 13 | 7 Aralık | README bağlantıları ve son teslim ZIP'i. |
+| 14–20 | 8–14 Aralık | Canlı kodlama hazırlığı ve Ek 3 görevleriyle prova. |
 
-Çıkarma iki ekranda da geçici olarak hemen uygulanır. Ek kural 4'ün onay akışı Gün 8'de tamamlanacak.
-
-13–14 Aralık günlerini teslim ZIP'ini doğrulamak, kurulum ve yeniden başlatma testini tekrarlamak ve Ek 3 görevleriyle prova yapmak için kullan. Provaları geçici bir dalda yap veya prova değişikliklerini teslim sürümüne eklemeden geri al.
+Provaları geçici bir dalda yap veya prova değişikliklerini teslim sürümüne eklemeden geri al.
 
 ## Gün 5 doğrulaması
 
@@ -68,3 +73,10 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 - Android Expo Go `58.0.6` süreci üç kez sonlandırılıp yeniden başlatıldı. İlk açılışta uçak modunda Husky, Hound ve Greyhound geri geldi. Hound'un Detay ekranı yedi alt ırkı ve kayıtlı düğme durumunu gösterdi. İkinci açılışta Hound silinmiş, diğer iki kayıt yerindeydi. Üçüncü açılışta boş liste korundu.
 - Hızlı ekleme ve çıkarma işlemleri sırayla yazıldı. Yinelenen kayıt eklenmedi. Benzetilen yazma hatasında ekranda Türkçe uyarı göründü ve son başarılı liste korundu. Sağlayıcı denemeleri eksik kayıt, bozuk JSON, geçersiz satır, geciken başlangıç okuması ve yeniden denenebilen okuma hatasını kapsadı.
 - E–K listesi, arama, Detay'a geçiş ve fotoğraf hatasından sonra yeniden deneme doğrulandı. Kaydetme ve çıkarma yeni fotoğraf isteği oluşturmadı. `npx expo-doctor` 20/20, `npx expo install --check` başarılı.
+
+## Gün 8 doğrulaması
+
+- Android Expo Go `58.0.6` süreci dört kez tamamen sonlandırılıp yeniden açıldı. Detay'da “Vazgeç” seçildikten sonra Husky, Hound ve Greyhound korundu. Detay'dan onaylanan Hound ve Kaydedilenler'den onaylanan Husky kaldırıldı. Her iki çıkarma ve son boş liste yeniden açılışta doğrulandı.
+- Kaydedilenler ekranında “Vazgeç”, Android geri tuşu ve iletişim kutusunun dışına dokunma, kayıtları korudu ve depolamaya yazmadı. Kaydetme sırasında iletişim kutusu açılmadı.
+- Geciktirilen yazma tamamlanana kadar Hound kayıtlı kaldı. Benzetilen yazma hatasında Husky korundu ve “Değişiklik kaydedilemedi. Lütfen tekrar deneyin.” mesajı göründü. Onay işlemi tekrarlandığında kayıt kaldırıldı.
+- Canlı Dog CEO yanıtındaki 17 E–K ırkı ve alt ırk sayıları, arama, gezinme, üç fotoğraf ve fotoğraf hatasından sonra yeniden deneme doğrulandı. Onay kutusunu açma, kapatma ve çıkarma işlemleri ek fotoğraf isteği oluşturmadı. `npx expo-doctor` 20/20 kontrolden geçti ve `npx expo install --check` başarılı oldu.
