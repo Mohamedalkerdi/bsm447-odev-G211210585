@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import SavedBreedsStatus from '../components/SavedBreedsStatus';
-import { confirmBreedRemoval } from '../confirmBreedRemoval';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
 import { fetchBreedImages } from '../dogApi';
 
@@ -98,12 +97,14 @@ function BreedPhotos({ breedName }) {
 export default function BreedDetailScreen({ route }) {
   const breed = route.params?.breed;
   const { bottom } = useSafeAreaInsets();
-  const { saveBreed, removeBreed, isBreedSaved, storageStatus, storageError } = useSavedBreeds();
+  const { saveBreed, requestBreedRemoval, isBreedSaved, pendingBreedNames, storageStatus, storageError } = useSavedBreeds();
   const saved = isBreedSaved(breed?.name);
+  const pending = pendingBreedNames.has(breed?.name);
+  const saveLabel = saved ? 'Kaydedilenlerden çıkar' : 'Kaydet';
 
   function toggleSaved() {
     if (saved) {
-      confirmBreedRemoval(breed.name, removeBreed);
+      requestBreedRemoval(breed.name);
     } else {
       saveBreed(breed);
     }
@@ -119,11 +120,13 @@ export default function BreedDetailScreen({ route }) {
             {storageStatus === 'ready' && (
               <Pressable
                 accessibilityRole="button"
+                accessibilityState={{ busy: pending, disabled: pending }}
+                disabled={pending}
                 onPress={toggleSaved}
                 style={({ pressed }) => [styles.saveButton, saved && styles.savedButton, pressed && styles.savePressed]}
               >
                 <Text style={[styles.saveText, saved && styles.savedText]}>
-                  {saved ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+                  {pending ? 'İşleniyor…' : saveLabel}
                 </Text>
               </Pressable>
             )}

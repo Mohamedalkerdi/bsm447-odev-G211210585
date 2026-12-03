@@ -1,10 +1,9 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import SavedBreedsStatus from '../components/SavedBreedsStatus';
-import { confirmBreedRemoval } from '../confirmBreedRemoval';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
 
 export default function SavedBreedsScreen({ navigation }) {
-  const { savedBreeds, removeBreed, storageStatus, storageError } = useSavedBreeds();
+  const { savedBreeds, requestBreedRemoval, pendingBreedNames, storageStatus, storageError } = useSavedBreeds();
 
   if (storageStatus !== 'ready') {
     return (
@@ -21,26 +20,32 @@ export default function SavedBreedsScreen({ navigation }) {
       contentContainerStyle={savedBreeds.length === 0 ? styles.empty : styles.listContent}
       ListHeaderComponent={storageError ? SavedBreedsStatus : null}
       ListEmptyComponent={<Text style={styles.message}>Henüz kayıt yok</Text>}
-      renderItem={({ item }) => (
-        <View style={styles.row}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => navigation.navigate('Detay', { breed: item })}
-            style={({ pressed }) => [styles.details, pressed && styles.pressed]}
-          >
-            <Text style={styles.name}>{item.name}</Text>
-            <Text style={styles.count}>Alt ırk sayısı: {item.subBreedCount}</Text>
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`${item.name} kaydını çıkar`}
-            onPress={() => confirmBreedRemoval(item.name, removeBreed)}
-            style={({ pressed }) => [styles.removeButton, pressed && styles.pressed]}
-          >
-            <Text style={styles.removeText}>Çıkar</Text>
-          </Pressable>
-        </View>
-      )}
+      renderItem={({ item }) => {
+        const pending = pendingBreedNames.has(item.name);
+
+        return (
+          <View style={styles.row}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => navigation.navigate('Detay', { breed: item })}
+              style={({ pressed }) => [styles.details, pressed && styles.pressed]}
+            >
+              <Text style={styles.name}>{item.name}</Text>
+              <Text style={styles.count}>Alt ırk sayısı: {item.subBreedCount}</Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={pending ? `${item.name}: İşleniyor…` : `${item.name} kaydını çıkar`}
+              accessibilityState={{ busy: pending, disabled: pending }}
+              disabled={pending}
+              onPress={() => requestBreedRemoval(item.name)}
+              style={({ pressed }) => [styles.removeButton, pressed && styles.pressed]}
+            >
+              <Text style={styles.removeText}>{pending ? 'İşleniyor…' : 'Çıkar'}</Text>
+            </Pressable>
+          </View>
+        );
+      }}
     />
   );
 }

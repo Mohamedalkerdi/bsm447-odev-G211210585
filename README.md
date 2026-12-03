@@ -26,6 +26,8 @@ Android emülatöründe uygulama süreci üç kez tamamen sonlandırılıp yenid
 
 Gün 8'de ek kural 4 için Detay ve Kaydedilenler ekranlarına çıkarma onayı eklendi. “Emin misiniz?” iletişim kutusunda ırk adı görünür. “Vazgeç” veya kutuyu kapatmak kaydı korur. “Çıkar” onaylandığında kayıt, AsyncStorage yazması başarılı olunca listeden kaldırılır. İki ekrandaki iptal ve onay sonuçları Android Expo Go süreci tamamen sonlandırılıp yeniden açılarak doğrulandı.
 
+Gün 9'da kayıt işlemi sürerken ilgili düğme “İşleniyor…” gösterir ve yeni dokunuşları kabul etmez. Çıkarma onayı bir kez açılır. Liste, bağlantı hatasından sonra “Tekrar dene” ile yeniden yüklenebilir. Yürütülen kontroller ve Expo sürüm uyarısı [regresyon raporunda](docs/test-raporu.md) yer alır.
+
 Uygulama gereksinimleri ve geliştirme takvimi [geliştirme planında](docs/gelistirme-plani.md) yer alır.
 
 ## Çalıştırma

@@ -7,6 +7,7 @@ export default function BreedListScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -16,7 +17,7 @@ export default function BreedListScreen({ navigation }) {
         const result = await fetchBreeds();
         if (active) setBreeds(result);
       } catch {
-        if (active) setError('Köpek ırkları yüklenemedi. Lütfen daha sonra tekrar deneyin.');
+        if (active) setError('Köpek ırkları yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.');
       } finally {
         if (active) setLoading(false);
       }
@@ -26,7 +27,13 @@ export default function BreedListScreen({ navigation }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [attempt]);
+
+  function retry() {
+    setLoading(true);
+    setError('');
+    setAttempt((current) => current + 1);
+  }
 
   const searchTerm = query.trim().toLowerCase();
   const visibleBreeds = breeds.filter((breed) => breed.name.toLowerCase().includes(searchTerm));
@@ -40,9 +47,12 @@ export default function BreedListScreen({ navigation }) {
         </View>
       )}
       {error !== '' && (
-        <Text accessibilityRole="alert" style={[styles.feedback, styles.feedbackText]}>
-          {error}
-        </Text>
+        <View style={styles.feedback}>
+          <Text accessibilityRole="alert" style={styles.feedbackText}>{error}</Text>
+          <Pressable accessibilityRole="button" onPress={retry} style={styles.retryButton}>
+            <Text style={styles.retryText}>Tekrar dene</Text>
+          </Pressable>
+        </View>
       )}
       {!loading && error === '' && (
         <>
@@ -113,6 +123,18 @@ const styles = StyleSheet.create({
     color: '#48594F',
     fontSize: 15,
     textAlign: 'center',
+  },
+  retryButton: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    borderRadius: 10,
+    backgroundColor: '#276453',
+  },
+  retryText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '600',
   },
   listContent: {
     gap: 8,

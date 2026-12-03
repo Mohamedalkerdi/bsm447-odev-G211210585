@@ -30,6 +30,8 @@
 
 Detay ve Kaydedilenler, çıkarma işlemi için `src/confirmBreedRemoval.js` içindeki ortak `Alert.alert()` yardımcısını çağırır. Yardımcı işlev, seçilen ırkın adını gösterir ve `removeBreed` işlevini yalnızca “Çıkar” onaylandığında çağırır.
 
+Yazma sırasına alınan ırkın kayıt düğmesi “İşleniyor…” gösterir. Aynı ırkın düğmesi işlem tamamlanınca tekrar kullanılabilir. Liste, Dog CEO isteği başarısız olursa “Tekrar dene” ile yeni bir istek başlatır.
+
 ## Önerilen çalışma günleri
 
 Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğrulanan işi içermeli. Bir gün kayarsa kalan tarihleri teslimden önce yeniden planla.
@@ -46,7 +48,7 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 6 | 29 Kasım | Ortak kaydedilen ırklar durumu, Detay'da kaydetme ve çıkarma, Kaydedilenler listesi. |
 | 7 | 30 Kasım | AsyncStorage ile kalıcı kayıt. Uygulamayı kapatıp aç ve kayıtları kontrol et. |
 | 8 | 2 Aralık | Ek kural 4 için iki ekranda da çıkarma onayı. |
-| 9 | 3 Aralık | Üç ekranın regresyon testleri ve hata düzeltmeleri. |
+| 9 | 3 Aralık | Kayıt sırasında düğme kilidi, tek çıkarma onayı, Liste'de yeniden deneme ve regresyon testleri. |
 | 10 | 4 Aralık | Son arayüz düzenlemeleri, özgün uygulama adı ve simgesi. |
 | 11 | 5 Aralık | EAS `preview` ile APK üretimi ve Android kurulum testi. |
 | 12 | 6 Aralık | Üç ekran görüntüsü ve demo videosu. |
@@ -80,3 +82,7 @@ Provaları geçici bir dalda yap veya prova değişikliklerini teslim sürümün
 - Kaydedilenler ekranında “Vazgeç”, Android geri tuşu ve iletişim kutusunun dışına dokunma, kayıtları korudu ve depolamaya yazmadı. Kaydetme sırasında iletişim kutusu açılmadı.
 - Geciktirilen yazma tamamlanana kadar Hound kayıtlı kaldı. Benzetilen yazma hatasında Husky korundu ve “Değişiklik kaydedilemedi. Lütfen tekrar deneyin.” mesajı göründü. Onay işlemi tekrarlandığında kayıt kaldırıldı.
 - Canlı Dog CEO yanıtındaki 17 E–K ırkı ve alt ırk sayıları, arama, gezinme, üç fotoğraf ve fotoğraf hatasından sonra yeniden deneme doğrulandı. Onay kutusunu açma, kapatma ve çıkarma işlemleri ek fotoğraf isteği oluşturmadı. `npx expo-doctor` 20/20 kontrolden geçti ve `npx expo install --check` başarılı oldu.
+
+## Gün 9 doğrulaması
+
+Android Expo Go ve bilgisayarda yürütülen regresyon testleri, bulunan sorunlar ve kalan Expo yama sürümü uyarısı [test raporuna](test-raporu.md) kaydedildi.

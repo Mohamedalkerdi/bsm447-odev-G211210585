@@ -22,8 +22,10 @@ export async function fetchBreeds() {
     const subBreeds = json.message[name];
     if (
       !name ||
+      name !== name.trim() ||
       !Array.isArray(subBreeds) ||
-      !subBreeds.every((subBreed) => typeof subBreed === 'string')
+      !subBreeds.every((subBreed) => typeof subBreed === 'string' && subBreed.trim() !== '') ||
+      new Set(subBreeds).size !== subBreeds.length
     ) {
       throw new Error(`Alt ırk verisi geçersiz: ${name}`);
     }

@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { confirmBreedRemoval } from '../confirmBreedRemoval';
 
 const SAVED_BREEDS_KEY = '@bsm447/saved-breeds';
 const SavedBreedsContext = createContext(null);
@@ -45,6 +46,8 @@ export function SavedBreedsProvider({ children }) {
   const [storageStatus, setStorageStatus] = useState('loading');
   const [storageError, setStorageError] = useState('');
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [pendingBreedNames, setPendingBreedNames] = useState(() => new Set());
+  const pendingWrites = useRef(new Set());
   const writeQueue = useRef(Promise.resolve([]));
 
   useEffect(() => {
@@ -80,28 +83,34 @@ export function SavedBreedsProvider({ children }) {
     setLoadAttempt((attempt) => attempt + 1);
   }
 
-  function updateSavedBreeds(update) {
-    if (storageStatus !== 'ready') return;
+  function updateSavedBreeds(name, update) {
+    if (storageStatus !== 'ready' || pendingWrites.current.has(name)) return;
+    // Lock immediately, including taps that arrive before React renders the disabled button.
+    pendingWrites.current.add(name);
+    setPendingBreedNames(new Set(pendingWrites.current));
     setStorageError('');
 
     // Each operation receives the latest successfully written list.
     writeQueue.current = writeQueue.current.then(async (current) => {
-      const next = update(current);
-      if (next === current) return current;
-
       try {
+        const next = update(current);
+        if (next === current) return current;
+
         await AsyncStorage.setItem(SAVED_BREEDS_KEY, JSON.stringify(next));
         setSavedBreeds(next);
         return next;
       } catch {
         setStorageError('Değişiklik kaydedilemedi. Lütfen tekrar deneyin.');
         return current;
+      } finally {
+        pendingWrites.current.delete(name);
+        setPendingBreedNames(new Set(pendingWrites.current));
       }
     });
   }
 
   function saveBreed(breed) {
-    updateSavedBreeds((current) => {
+    updateSavedBreeds(breed.name, (current) => {
       if (current.some((savedBreed) => savedBreed.name === breed.name)) {
         return current;
       }
@@ -111,10 +120,15 @@ export function SavedBreedsProvider({ children }) {
   }
 
   function removeBreed(name) {
-    updateSavedBreeds((current) => {
+    updateSavedBreeds(name, (current) => {
       const next = current.filter((breed) => breed.name !== name);
       return next.length === current.length ? current : next;
     });
+  }
+
+  function requestBreedRemoval(name) {
+    if (storageStatus !== 'ready' || pendingWrites.current.has(name)) return;
+    confirmBreedRemoval(name, removeBreed);
   }
 
   function isBreedSaved(name) {
@@ -123,7 +137,7 @@ export function SavedBreedsProvider({ children }) {
 
   return (
     <SavedBreedsContext.Provider
-      value={{ savedBreeds, saveBreed, removeBreed, isBreedSaved, storageStatus, storageError, retryRestore }}
+      value={{ savedBreeds, saveBreed, requestBreedRemoval, isBreedSaved, pendingBreedNames, storageStatus, storageError, retryRestore }}
     >
       {children}
     </SavedBreedsContext.Provider>
