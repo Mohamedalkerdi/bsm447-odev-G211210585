@@ -1,4 +1,4 @@
-# BSM447 · Köpek Irkları
+# PatiRehber · BSM447
 
 Sakarya Üniversitesi, Mobil Uygulama Geliştirme dönem ödevi.
 
@@ -28,6 +28,8 @@ Gün 8'de ek kural 4 için Detay ve Kaydedilenler ekranlarına çıkarma onayı 
 
 Gün 9'da kayıt işlemi sürerken ilgili düğme “İşleniyor…” gösterir ve yeni dokunuşları kabul etmez. Çıkarma onayı bir kez açılır. Liste, bağlantı hatasından sonra “Tekrar dene” ile yeniden yüklenebilir. Yürütülen kontroller ve Expo sürüm uyarısı [regresyon raporunda](docs/test-raporu.md) yer alır.
 
+Gün 10'da uygulama PatiRehber adını ve özgün pati simgesini aldı. Liste aramaya göre görünen ırk sayısını, Kaydedilenler kayıtlı ırk sayısını gösterir. Detay'da ırk özeti, kaydetme düğmesi, alt ırklar ve fotoğraflar ayrı bölümlerde yer alır.
+
 Uygulama gereksinimleri ve geliştirme takvimi [geliştirme planında](docs/gelistirme-plani.md) yer alır.
 
 ## Çalıştırma
@@ -37,6 +39,6 @@ npm ci
 npx expo start --go
 ```
 
-Android emülatörü için Expo terminalinde `a` tuşuna basın. Projede `expo@58.1.0` kullanılır ve Android emülatöründe Expo Go `58.0.6` ile doğrulanmıştır. Telefonla çalışırken SDK 58 uyumlu Expo Go kullanın ve telefon ile bilgisayarı aynı ağa bağlayın. Ortak ağ yoksa `npx expo start --go --tunnel` kullanın. Fiziksel iPhone için Expo CLI ve Expo Go'da aynı Expo hesabıyla oturum açın.
+Android emülatörü için Expo terminalinde `a` tuşuna basın. Projede `expo@58.1.1` kullanılır ve Android emülatöründe Expo Go `58.0.6` ile doğrulanmıştır. Telefonla çalışırken SDK 58 uyumlu Expo Go kullanın ve telefon ile bilgisayarı aynı ağa bağlayın. Ortak ağ yoksa `npx expo start --go --tunnel` kullanın. Fiziksel iPhone için Expo CLI ve Expo Go'da aynı Expo hesabıyla oturum açın.
 
 Kurulumu ve bağımlılıkları denetlemek için `npx expo-doctor` ve `npx expo install --check` çalıştırın.

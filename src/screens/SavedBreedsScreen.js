@@ -1,13 +1,15 @@
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import BreedCount from '../components/BreedCount';
 import SavedBreedsStatus from '../components/SavedBreedsStatus';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
+import { colors } from '../theme';
 
 export default function SavedBreedsScreen({ navigation }) {
   const { savedBreeds, requestBreedRemoval, pendingBreedNames, storageStatus, storageError } = useSavedBreeds();
 
   if (storageStatus !== 'ready') {
     return (
-      <View style={styles.empty}>
+      <View style={styles.centered}>
         <SavedBreedsStatus />
       </View>
     );
@@ -17,9 +19,24 @@ export default function SavedBreedsScreen({ navigation }) {
     <FlatList
       data={savedBreeds}
       keyExtractor={(breed) => breed.name}
-      contentContainerStyle={savedBreeds.length === 0 ? styles.empty : styles.listContent}
-      ListHeaderComponent={storageError ? SavedBreedsStatus : null}
-      ListEmptyComponent={<Text style={styles.message}>Henüz kayıt yok</Text>}
+      contentContainerStyle={styles.listContent}
+      ListHeaderComponent={
+        <View style={styles.listHeader}>
+          <BreedCount count={savedBreeds.length} label="kayıtlı ırk" />
+          {storageError !== '' && <SavedBreedsStatus />}
+        </View>
+      }
+      ListEmptyComponent={
+        <View style={styles.emptyCard}>
+          <Image
+            accessible={false}
+            source={require('../../assets/android-icon-foreground.png')}
+            style={styles.emptyIcon}
+          />
+          <Text accessibilityRole="header" style={styles.emptyTitle}>Henüz kayıt yok</Text>
+          <Text style={styles.message}>Bir ırkın Detay ekranında Kaydet’e dokun.</Text>
+        </View>
+      }
       renderItem={({ item }) => {
         const pending = pendingBreedNames.has(item.name);
 
@@ -55,18 +72,45 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 12,
     paddingBottom: 16,
-    gap: 8,
+    gap: 9,
   },
-  empty: {
-    flexGrow: 1,
+  listHeader: {
+    gap: 8,
+    paddingBottom: 4,
+  },
+  centered: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 12,
     padding: 20,
   },
+  emptyCard: {
+    alignItems: 'center',
+    gap: 8,
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 24,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  emptyIcon: {
+    width: 70,
+    height: 70,
+    borderRadius: 22,
+    backgroundColor: colors.soft,
+    tintColor: colors.accent,
+  },
+  emptyTitle: {
+    color: colors.forest,
+    fontSize: 19,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
   message: {
-    color: '#48594F',
-    fontSize: 16,
+    color: colors.muted,
+    fontSize: 15,
     textAlign: 'center',
   },
   row: {
@@ -75,22 +119,22 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: '#DCE3DA',
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    borderColor: colors.border,
+    borderRadius: 16,
+    backgroundColor: colors.surface,
   },
   details: {
     flex: 1,
     paddingVertical: 14,
   },
   name: {
-    color: '#182D25',
+    color: colors.text,
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '700',
     textTransform: 'capitalize',
   },
   count: {
-    color: '#48594F',
+    color: colors.muted,
     fontSize: 14,
     marginTop: 4,
   },
@@ -98,13 +142,13 @@ const styles = StyleSheet.create({
     minHeight: 44,
     justifyContent: 'center',
     paddingHorizontal: 12,
-    borderRadius: 10,
-    backgroundColor: '#E2EDE5',
+    borderRadius: 12,
+    backgroundColor: colors.soft,
   },
   removeText: {
-    color: '#182D25',
-    fontSize: 15,
-    fontWeight: '600',
+    color: colors.forest,
+    fontSize: 14,
+    fontWeight: '700',
   },
   pressed: {
     opacity: 0.75,

@@ -15,9 +15,10 @@
 - [x] **Kaydedilenler.** Kayıtları `FlatList` ile göster. Satırdan Detay'ı aç, “Çıkar” ile kaydı kaldır ve liste boşken “Henüz kayıt yok” göster.
 - [x] Kaydedilen ırkları AsyncStorage ile sakla. Kayıtları uygulama süreci sonlandırılıp yeniden açıldıktan sonra yükle.
 - [x] **Ek kural 4.** Detay ve Kaydedilenler'de kayıttan çıkarmadan önce `Alert` ile “Emin misiniz?” sor ve ırk adını göster. “Vazgeç” kaydı korur, “Çıkar” kaydı siler. İki sonucu da uygulamayı yeniden açarak kontrol et.
-- [ ] `app.json` içinde özgün uygulama adı ve simgesi kullan. Kontrol cihazındaki Expo Go sürümüyle SDK uyumunu doğrula ve kontrol öncesinde `npx expo-doctor` çalıştır.
+- [x] `app.json` içinde özgün PatiRehber adı, uygulama simgesi ve Android uyarlanabilir simge katmanlarını tanımla. Yapılandırmayı, SDK uyumunu ve Expo Go açılışını doğrula.
 - [ ] `eas build -p android --profile preview` ile APK üret ve Android telefona veya emülatöre kur. iPhone ile sunum yapılacaksa da APK'yı üret ve README'ye bağlantısını ekle.
-- [ ] Herkese açık `bsm447-odev-G211210585` deposunda 5 Kasım ile 15 Aralık 2026 arasında en az 10 farklı gerçek günde en az 10 anlamlı commit oluştur. Gerçek commit tarihlerini kullan ve son commit'i teslim saatine kadar gönder. `node_modules` depoya girmez.
+- [x] Herkese açık `bsm447-odev-G211210585` deposunda 5 Kasım ile 15 Aralık 2026 arasında en az 10 farklı gerçek günde en az 10 anlamlı commit oluştur.
+- [ ] Son teslim commit'ini teslim saatine kadar gönder. `node_modules` depoya girmez.
 - [ ] README'ye öğrenci numarasını, konu ve varyantı, ek kuralı, kalıcı veri yöntemini, üç ekran görüntüsünü, APK bağlantısını ve üç ekranı gösteren en fazla bir dakikalık kaydın bağlantısını ekle. API geçici olarak çalışmazsa değerlendirmede bu kayıt kullanılır.
 - [ ] Projeyi `G211210585_BSM447.zip` olarak paketle. `node_modules` ve `.expo` klasörlerini çıkar. Tek ZIP dosyasını **15 Aralık 2026 saat 23.59'a kadar** OBİS'e yükle.
 - [ ] **17 Aralık kontrolü.** Öğrenci numarası 5 ile bittiği için randevu saatini OBİS'ten öğren. Çalışan uygulama, açık VS Code projesi, çalışan Expo sunucusu ve şarj aleti ile hazırlan. Beş dakikalık kontrolde üç ekranı ve yeniden başlatma sonrası kayıtları göster, seçilen bir commit'i kod üzerinden anlat ve kurayla gelen görevi 2,5 dakikada yardımsız yap.
@@ -49,8 +50,8 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 7 | 30 Kasım | AsyncStorage ile kalıcı kayıt. Uygulamayı kapatıp aç ve kayıtları kontrol et. |
 | 8 | 2 Aralık | Ek kural 4 için iki ekranda da çıkarma onayı. |
 | 9 | 3 Aralık | Kayıt sırasında düğme kilidi, tek çıkarma onayı, Liste'de yeniden deneme ve regresyon testleri. |
-| 10 | 4 Aralık | Son arayüz düzenlemeleri, özgün uygulama adı ve simgesi. |
-| 11 | 5 Aralık | EAS `preview` ile APK üretimi ve Android kurulum testi. |
+| 10 | 4 Aralık | PatiRehber adı ve pati simgesi, üç ekranın son düzenlemeleri, Expo 58.1.1 ve Android doğrulaması. |
+| 11 | 5 Aralık | EAS `preview` ile APK üretimi, Android kurulum testi, başlatıcı simgesi ve açılış ekranı kontrolü. |
 | 12 | 6 Aralık | Üç ekran görüntüsü ve demo videosu. |
 | 13 | 7 Aralık | README bağlantıları ve son teslim ZIP'i. |
 | 14–20 | 8–14 Aralık | Canlı kodlama hazırlığı ve Ek 3 görevleriyle prova. |
@@ -86,3 +87,7 @@ Provaları geçici bir dalda yap veya prova değişikliklerini teslim sürümün
 ## Gün 9 doğrulaması
 
 Android Expo Go ve bilgisayarda yürütülen regresyon testleri, bulunan sorunlar ve kalan Expo yama sürümü uyarısı [test raporuna](test-raporu.md) kaydedildi.
+
+## Gün 10 doğrulaması
+
+PatiRehber adı ve simge dosyaları çözümlendi. Expo 58.1.1 ile uyumluluk kontrolleri tamamlandı. Sayaçlar, çevrimdışı kayıtlar, çıkarma onayı ve küçük ekran [test raporunda](test-raporu.md#gün-10) doğrulandı. Android başlatıcı simgesi ve açılış ekranı APK kurulumunda kontrol edilecek.

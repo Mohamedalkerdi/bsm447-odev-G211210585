@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import SavedBreedsStatus from '../components/SavedBreedsStatus';
 import { useSavedBreeds } from '../context/SavedBreedsContext';
 import { fetchBreedImages } from '../dogApi';
+import { colors } from '../theme';
 
 function BreedPhoto({ uri, label }) {
   const [failed, setFailed] = useState(false);
@@ -67,7 +68,7 @@ function BreedPhotos({ breedName }) {
       <Text accessibilityRole="header" style={styles.heading}>Fotoğraflar</Text>
       {loading && (
         <View style={styles.feedback}>
-          <ActivityIndicator color="#276453" />
+          <ActivityIndicator color={colors.accent} />
           <Text accessibilityLiveRegion="polite" style={styles.feedbackText}>
             Fotoğraflar yükleniyor…
           </Text>
@@ -114,9 +115,9 @@ export default function BreedDetailScreen({ route }) {
     <ScrollView contentContainerStyle={[styles.container, { paddingBottom: 20 + bottom }]}>
       {breed ? (
         <>
-          <View style={styles.card}>
+          <View style={styles.summary}>
             <Text accessibilityRole="header" style={styles.name}>{breed.name}</Text>
-            <Text style={styles.count}>Alt ırk sayısı: {breed.subBreedCount}</Text>
+            <Text style={styles.summaryCount}>Alt ırk sayısı: {breed.subBreedCount}</Text>
             {storageStatus === 'ready' && (
               <Pressable
                 accessibilityRole="button"
@@ -130,14 +131,14 @@ export default function BreedDetailScreen({ route }) {
                 </Text>
               </Pressable>
             )}
-            {(storageStatus !== 'ready' || storageError !== '') && (
-              <View style={styles.storageFeedback}>
-                <SavedBreedsStatus />
-              </View>
-            )}
-            <Text accessibilityRole="header" style={[styles.heading, styles.subBreedHeading]}>
-              Alt Irklar
-            </Text>
+          </View>
+          {(storageStatus !== 'ready' || storageError !== '') && (
+            <View style={styles.card}>
+              <SavedBreedsStatus />
+            </View>
+          )}
+          <View style={styles.card}>
+            <Text accessibilityRole="header" style={styles.heading}>Alt Irklar</Text>
             {breed.subBreeds.length > 0 ? (
               <View style={styles.subBreedList}>
                 {breed.subBreeds.map((subBreed) => (
@@ -164,60 +165,64 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 600,
     alignSelf: 'center',
-    gap: 16,
+    gap: 18,
+  },
+  summary: {
+    padding: 18,
+    borderRadius: 18,
+    backgroundColor: colors.forest,
   },
   card: {
     padding: 16,
     borderWidth: 1,
-    borderColor: '#DCE3DA',
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    borderColor: colors.border,
+    borderRadius: 16,
+    backgroundColor: colors.surface,
   },
   name: {
-    color: '#182D25',
-    fontSize: 24,
-    fontWeight: 'bold',
+    color: colors.background,
+    fontSize: 30,
+    fontWeight: '800',
     textTransform: 'capitalize',
   },
+  summaryCount: {
+    color: colors.soft,
+    fontSize: 15,
+    marginTop: 4,
+  },
   count: {
-    color: '#48594F',
+    color: colors.muted,
     fontSize: 15,
     marginTop: 6,
   },
   saveButton: {
-    minHeight: 44,
+    minHeight: 48,
     justifyContent: 'center',
-    marginTop: 14,
+    marginTop: 16,
     paddingHorizontal: 14,
     paddingVertical: 8,
-    borderRadius: 10,
-    backgroundColor: '#276453',
+    borderRadius: 12,
+    backgroundColor: colors.background,
   },
   savedButton: {
-    backgroundColor: '#E2EDE5',
+    backgroundColor: colors.soft,
   },
   savePressed: {
     opacity: 0.8,
   },
   saveText: {
-    color: '#FFFFFF',
+    color: colors.forest,
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: '700',
     textAlign: 'center',
   },
   savedText: {
-    color: '#182D25',
-  },
-  storageFeedback: {
-    marginTop: 12,
+    color: colors.accent,
   },
   heading: {
-    color: '#182D25',
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  subBreedHeading: {
-    marginTop: 16,
+    color: colors.forest,
+    fontSize: 20,
+    fontWeight: '700',
   },
   subBreedList: {
     flexDirection: 'row',
@@ -227,10 +232,10 @@ const styles = StyleSheet.create({
   },
   subBreed: {
     borderRadius: 8,
-    backgroundColor: '#E2EDE5',
+    backgroundColor: colors.soft,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    color: '#182D25',
+    color: colors.text,
     fontSize: 15,
   },
   gallery: {
@@ -239,8 +244,8 @@ const styles = StyleSheet.create({
   photo: {
     width: '100%',
     aspectRatio: 4 / 3,
-    borderRadius: 12,
-    backgroundColor: '#E2EDE5',
+    borderRadius: 16,
+    backgroundColor: colors.soft,
   },
   photoFallback: {
     alignItems: 'center',
@@ -253,7 +258,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   feedbackText: {
-    color: '#48594F',
+    color: colors.muted,
     fontSize: 15,
     textAlign: 'center',
   },
@@ -262,13 +267,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 16,
     borderRadius: 10,
-    backgroundColor: '#276453',
+    backgroundColor: colors.accent,
   },
   retryPressed: {
-    backgroundColor: '#1D4E40',
+    backgroundColor: colors.forest,
   },
   retryText: {
-    color: '#FFFFFF',
+    color: colors.surface,
     fontSize: 15,
     fontWeight: '600',
   },

@@ -1,8 +1,10 @@
-# Gün 9 regresyon raporu
+# Regresyon ve doğrulama raporu
+
+## Gün 9
 
 3 Aralık 2026 · K33-b, E–K köpek ırkları · Ek kural 4
 
-## Android emülatöründe yürütülen testler
+### Android emülatöründe yürütülen testler
 
 Expo Go 58.0.6, Android API 36. Başarısız istek ve gecikme senaryolarında kullanılan geçici test kodu uygulama kaynaklarına eklenmedi.
 
@@ -15,20 +17,38 @@ Expo Go 58.0.6, Android API 36. Başarısız istek ve gecikme senaryolarında ku
 | Ek kural 4 | Detay ve Kaydedilenler'de hızlı dokunuşlar tek yerel onay kutusu açtı. “Vazgeç”, Android geri tuşu ve kutu dışına dokunma kayıtları korudu. Yalnızca “Çıkar” seçildiğinde depolamaya yazıldı. Onaylanan çıkarmalar süreç sonlandırılıp yeniden açılınca korundu. |
 | Küçük ekran | 360 × 640 dp ile başlıklar, sekmeler, Liste'nin son satırına ve Detay'ın üçüncü fotoğrafına kaydırma doğrulandı. |
 
-## Bilgisayarda yürütülen testler
+### Bilgisayarda yürütülen testler
 
 - Gerçek React sağlayıcısı, taklit AsyncStorage ile sınandı. Geciken ilk okuma, eksik anahtar, bozuk JSON, yanlış veri biçimi, geçersiz veya yinelenen kayıtlar ve okuma hatasından sonra yeniden deneme doğrulandı. İlk okuma sırasında yazma olmadı. Sıradaki işlem önceki yazma başarısız olduğunda son başarılı kayıtları temel aldı.
 - Örnek API yanıtlarıyla E ve K sınırlarının dahil edildiği, HTTP 503'ün ve geçersiz liste veya fotoğraf yanıtlarının reddedildiği doğrulandı.
 - On JavaScript kaynak dosyası ayrıştırıldı. Kullanılmayan içe aktarma, `console` çağrısı veya `debugger` ifadesi bulunmadı.
 
-## Kod incelemesi ve düzeltmeler
+### Kod incelemesi ve düzeltmeler
 
 - Yazma sürerken yeni dokunuşlar alınabiliyordu. Ortak durum, ırk bazında ilk dokunuşta işlemi kilitler. Diğer ırklar sıraya girebilir. Başarılı veya başarısız sonuç kilidi kaldırır.
 - Çıkarma onayı art arda açılabiliyordu. Onay yardımcısı, açık kutu kapanana kadar yeni kutu açmaz.
 - Liste'nin ağ hatasından sonra yeniden deneme düğmesi yoktu. “Tekrar dene” eklendi. API doğrulaması boş ve yinelenen alt ırkları ve çevresinde boşluk bulunan ırk adlarını da reddeder.
 - Güvenli alan kullanımı, liste ve alt ırk anahtarları, Türkçe hata ve boş durum metinleri ile çalışma anında alınan API verisi incelendi. Tamamlanan Android senaryolarında yinelenen anahtar uyarısı veya işlenmemiş uygulama hatası görülmedi.
 
-## Expo kontrolleri ve kalan sınırlar
+### Expo kontrolleri ve kalan sınırlar
 
 - `npx expo-doctor` 19/20 kontrolden geçti. `npx expo install --check` yalnızca Expo 58.1.0 yerine ~58.1.1 yamasını önerdi ve sıfırdan farklı çıkış kodu döndürdü. Android testleri mevcut Expo sürümüyle tamamlandığı için 58.1.0 korundu. [Expo CLI sürüm kontrolü](https://docs.expo.dev/more/expo-cli/#version-validation)
 - Hata ayıklayıcı bağlıyken emülatör boyutu değiştirilince Expo Go çalışma zamanı hatası verdi. Boyut uygulamayı açmadan önce ayarlandığında küçük ekran senaryosu başarılı oldu. Fiziksel Android ve iOS cihazları bu oturumun kapsamı dışındaydı.
+
+## Gün 10
+
+4 Aralık 2026 · PatiRehber · Android API 36 ve Expo Go 58.0.6
+
+### Android emülatöründe yürütülen testler
+
+- **Liste.** Canlı Dog CEO yanıtındaki 17 E–K ırkı, adlar ve alt ırk sayıları eşleşti. Küçük ve büyük harfli kısmi arama, boşluklar, eşleşmeyen sorgu ve temizleme ile sayaç sırasıyla 17, 1, 0 ve tekrar 17 gösterdi. Arama ek API isteği oluşturmadı.
+- **Detay.** Liste ve Kaydedilenler doğru ırkı Detay'a iletti. Hound'un yedi alt ırkı ve Husky'nin boş alt ırk mesajı görüldü. Üç fotoğraf, benzetilen galeri hatası ve yeniden deneme doğrulandı. Kaydetme, diyalog işlemleri ve çıkarma ek fotoğraf isteği oluşturmadı.
+- **Kaydedilenler ve AsyncStorage.** Hound ve Husky kaydedildi. Hızlı dokunuşlar yinelenen kayıt oluşturmadı. Geciktirilen yazmada “İşleniyor…” göründü ve liste başarılı yazmadan sonra değişti. Benzetilen çıkarma hatasında kayıt yerinde kaldı, Türkçe hata metni gösterildi ve yeniden deneme başarılı oldu. Çevrimdışı yeniden açılışta kayıtlar ve Hound'un alt ırkları erişilebilirdi.
+- **Ek kural 4.** İki ekranda da tek yerel onay kutusu açıldı. “Vazgeç”, Android geri tuşu ve kutu dışına dokunma kayıtları korudu. Onaylanan Hound ve Husky çıkarmaları tam süreç yeniden başlatmalarından sonra korundu. Sayaç 2'den 1'e, ardından 0'a indi ve “Henüz kayıt yok” yeniden açılışta göründü.
+- **Küçük ekran.** Hata ayıklayıcı bağlı değilken çalışan uygulama 360 × 640 dp boyutuna geçirildi. Başlıklar, sekmeler, Liste satırları, Detay'da üçüncü fotoğrafa kaydırma ve Kaydedilenler boş durumu kontrol edildi. Son regresyon oturumlarında React uyarısı veya işlenmemiş uygulama hatası görülmedi.
+
+### Yapılandırma ve bağımlılık kontrolleri
+
+- `npx expo config --type prebuild --json` PatiRehber adını, uygulama simgesini, Android uyarlanabilir simge katmanlarını ve açılış ekranı eklentisini çözdü. Beş PNG dosyasının tümü okunabiliyordu. Ana simge ve üç Android katmanı 1024 × 1024, favicon 48 × 48 piksel. Pati işareti Android maske güvenli alanında kaldı. Bağımsız APK'nin başlatıcı simgesi ve açılış ekranı, APK kurulunca ayrıca doğrulanacak. [Android uyarlanabilir simgeler](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive) [Expo simge ve açılış ekranı](https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/)
+- Expo 58.1.0'dan 58.1.1'e yükseltildi. Açılış ekranı için SDK uyumlu `expo-splash-screen` 58.0.15 eklendi. `npx expo-doctor` 20/20 kontrolden geçti ve `npx expo install --check` bağımlılıkları uyumlu buldu.
+- Araç zincirinde `cross-spawn` uyumlu 7.1.2 sürümüne güncellenince npm denetimindeki kritik bulgu kalktı. Kalan üç orta düzey bulgu için npm, Expo 52.0.49'a geçiş önerdi. Proje SDK 58'de kaldı.

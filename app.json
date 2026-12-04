@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "BSM447 Köpek Irkları",
+    "name": "PatiRehber",
     "slug": "bsm447-odev-g211210585",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,12 +11,23 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#16392E",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/android-icon-foreground.png",
+          "imageWidth": 192,
+          "resizeMode": "contain",
+          "backgroundColor": "#16392E"
+        }
+      ]
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }
