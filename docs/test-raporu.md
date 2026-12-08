@@ -52,3 +52,10 @@ Expo Go 58.0.6, Android API 36. Başarısız istek ve gecikme senaryolarında ku
 - `npx expo config --type prebuild --json` PatiRehber adını, uygulama simgesini, Android uyarlanabilir simge katmanlarını ve açılış ekranı eklentisini çözdü. Beş PNG dosyasının tümü okunabiliyordu. Ana simge ve üç Android katmanı 1024 × 1024, favicon 48 × 48 piksel. Pati işareti Android maske güvenli alanında kaldı. Bağımsız APK'nin başlatıcı simgesi ve açılış ekranı, APK kurulunca ayrıca doğrulanacak. [Android uyarlanabilir simgeler](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive) [Expo simge ve açılış ekranı](https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/)
 - Expo 58.1.0'dan 58.1.1'e yükseltildi. Açılış ekranı için SDK uyumlu `expo-splash-screen` 58.0.15 eklendi. `npx expo-doctor` 20/20 kontrolden geçti ve `npx expo install --check` bağımlılıkları uyumlu buldu.
 - Araç zincirinde `cross-spawn` uyumlu 7.1.2 sürümüne güncellenince npm denetimindeki kritik bulgu kalktı. Kalan üç orta düzey bulgu için npm, Expo 52.0.49'a geçiş önerdi. Proje SDK 58'de kaldı.
+
+## Gün 11 · 8 Aralık 2026
+
+### Yapılandırma ön kontrolü
+
+- Expo yapılandırmasında PatiRehber adı, SDK 58 ve `com.mohamedalkerdi.patirehber` paket kimliği çözüldü. EAS `preview` profili Android için iç dağıtım APK'sı üretecek şekilde ayarlandı.
+- `npx expo-doctor` 20/20 kontrolden geçti. `npx expo install --check` bağımlılık uyumunu doğruladı. `npx expo export --platform android` Android JavaScript paketini başarıyla üretti.

@@ -51,9 +51,9 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 8 | 2 Aralık | Ek kural 4 için iki ekranda da çıkarma onayı. |
 | 9 | 3 Aralık | Kayıt sırasında düğme kilidi, tek çıkarma onayı, Liste'de yeniden deneme ve regresyon testleri. |
 | 10 | 4 Aralık | PatiRehber adı ve pati simgesi, üç ekranın son düzenlemeleri, Expo 58.1.1 ve Android doğrulaması. |
-| 11 | 5 Aralık | EAS `preview` ile APK üretimi, Android kurulum testi, başlatıcı simgesi ve açılış ekranı kontrolü. |
-| 12 | 6 Aralık | Üç ekran görüntüsü ve demo videosu. |
-| 13 | 7 Aralık | README bağlantıları ve son teslim ZIP'i. |
+| 11 | 8 Aralık | EAS `preview` ile APK üretimi, Android kurulum testi, başlatıcı simgesi ve açılış ekranı kontrolü. |
+| 12 | Gün 11 sonrası | Üç ekran görüntüsü ve demo videosu. |
+| 13 | Gün 12 sonrası | README bağlantıları ve son teslim ZIP'i. |
 | 14–20 | 8–14 Aralık | Canlı kodlama hazırlığı ve Ek 3 görevleriyle prova. |
 
 Provaları geçici bir dalda yap veya prova değişikliklerini teslim sürümüne eklemeden geri al.

@@ -42,3 +42,11 @@ npx expo start --go
 Android emülatörü için Expo terminalinde `a` tuşuna basın. Projede `expo@58.1.1` kullanılır ve Android emülatöründe Expo Go `58.0.6` ile doğrulanmıştır. Telefonla çalışırken SDK 58 uyumlu Expo Go kullanın ve telefon ile bilgisayarı aynı ağa bağlayın. Ortak ağ yoksa `npx expo start --go --tunnel` kullanın. Fiziksel iPhone için Expo CLI ve Expo Go'da aynı Expo hesabıyla oturum açın.
 
 Kurulumu ve bağımlılıkları denetlemek için `npx expo-doctor` ve `npx expo install --check` çalıştırın.
+
+## Android APK
+
+PatiRehber'in Android paket kimliği `com.mohamedalkerdi.patirehber`. EAS `preview` profili, Android'e doğrudan kurulabilen bir APK üretir.
+
+```sh
+npx --yes eas-cli@latest build --platform android --profile preview
+```

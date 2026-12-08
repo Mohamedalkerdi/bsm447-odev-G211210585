@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.mohamedalkerdi.patirehber",
       "adaptiveIcon": {
         "backgroundColor": "#16392E",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -30,6 +31,12 @@
     ],
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "10b9cbfa-26b8-4c19-ac1b-8553140cdba4"
+      }
+    },
+    "owner": "muho6"
   }
 }
