@@ -53,9 +53,24 @@ Expo Go 58.0.6, Android API 36. Başarısız istek ve gecikme senaryolarında ku
 - Expo 58.1.0'dan 58.1.1'e yükseltildi. Açılış ekranı için SDK uyumlu `expo-splash-screen` 58.0.15 eklendi. `npx expo-doctor` 20/20 kontrolden geçti ve `npx expo install --check` bağımlılıkları uyumlu buldu.
 - Araç zincirinde `cross-spawn` uyumlu 7.1.2 sürümüne güncellenince npm denetimindeki kritik bulgu kalktı. Kalan üç orta düzey bulgu için npm, Expo 52.0.49'a geçiş önerdi. Proje SDK 58'de kaldı.
 
-## Gün 11 · 8 Aralık 2026
+## Gün 11
+
+8–9 Aralık 2026 · PatiRehber Android APK
 
 ### Yapılandırma ön kontrolü
 
 - Expo yapılandırmasında PatiRehber adı, SDK 58 ve `com.mohamedalkerdi.patirehber` paket kimliği çözüldü. EAS `preview` profili Android için iç dağıtım APK'sı üretecek şekilde ayarlandı.
 - `npx expo-doctor` 20/20 kontrolden geçti. `npx expo install --check` bağımlılık uyumunu doğruladı. `npx expo export --platform android` Android JavaScript paketini başarıyla üretti.
+
+### APK üretimi ve indirme
+
+- APK, 8 Aralık'ta `muho6` hesabının ücretsiz EAS planında `preview` profiliyle `98c2cb16b490593735ea7fbbea3344d067687715` commit'inden üretildi. Android sürümü `1.0.0`, sürüm kodu `1`. [EAS derlemesi](https://expo.dev/accounts/muho6/projects/bsm447-odev-g211210585/builds/50e8bdba-9be8-4b00-af03-ad6380b51345)
+- İlk indirmeler zaman aşımına uğradı. 9 Aralık'ta iki tam kopyanın SHA-256 değerleri eşleşti ve Android imza denetimi başarılı oldu. Oturum açmadan yapılan son bağlantı kontrolünde APK'nın ilk 65.536 baytı tam kopyayla eşleşti. Dosya 76.892.127 bayt. SHA-256 `0a0574422626fee473fa36362e9bb7fde03748abca49ac72a9004bed35c83a20`. [APK indirme bağlantısı](https://expo.dev/artifacts/eas/MXaYm9LKmvNAwjm-HGnnooUrQWAAq4ctceUtY-Ssdxs.apk)
+
+### Bağımsız Android kurulum testi · 9 Aralık
+
+- İmzalı APK, Android API 36 emülatörüne `adb install` ile kuruldu. APK içinde JavaScript paketi bulundu. Uygulama Expo Go kapalıyken, Metro dinlemezken ve ADB ters bağlantısı olmadan başlatıcıdan açıldı.
+- Kurulu başlatıcıda PatiRehber pati simgesi kırpılmadan göründü. Soğuk açılış kaydında koyu yeşil zemin ve krem pati işareti görüldü.
+- Liste'deki 17 E–K ırkı ve alt ırk sayıları canlı Dog CEO yanıtıyla eşleşti. Kısmi ve büyük/küçük harfe duyarsız arama, boşluklar, sonuç bulunamaması ve aramayı temizleme doğrulandı. Detay'da Hound'un yedi alt ırkı ve üç fotoğrafı kontrol edildi.
+- Hound kaydedildi. “Vazgeç” seçimi hem Detay'da hem Kaydedilenler'de kaydı korudu. Tam süreç yeniden başlatmasından sonra kayıt görünüyordu. Kaydedilenler'de “Çıkar” onaylandıktan sonra ikinci tam yeniden başlatmada boş durum korundu. Detay'daki “Çıkar” seçimiyle Husky kaldırıldı ve Kaydedilenler aynı durumu gösterdi.
+- İlk otomatik testte diyalog kapanırken gönderilen geri tuşu Detay ekranından çıkmadı. Başlıktaki geri düğmesiyle devam edildi ve çıkarma senaryoları tamamlandı.

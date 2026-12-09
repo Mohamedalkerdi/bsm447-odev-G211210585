@@ -16,7 +16,7 @@
 - [x] Kaydedilen ırkları AsyncStorage ile sakla. Kayıtları uygulama süreci sonlandırılıp yeniden açıldıktan sonra yükle.
 - [x] **Ek kural 4.** Detay ve Kaydedilenler'de kayıttan çıkarmadan önce `Alert` ile “Emin misiniz?” sor ve ırk adını göster. “Vazgeç” kaydı korur, “Çıkar” kaydı siler. İki sonucu da uygulamayı yeniden açarak kontrol et.
 - [x] `app.json` içinde özgün PatiRehber adı, uygulama simgesi ve Android uyarlanabilir simge katmanlarını tanımla. Yapılandırmayı, SDK uyumunu ve Expo Go açılışını doğrula.
-- [ ] `eas build -p android --profile preview` ile APK üret ve Android telefona veya emülatöre kur. iPhone ile sunum yapılacaksa da APK'yı üret ve README'ye bağlantısını ekle.
+- [x] EAS `preview` ile APK üret, Android emülatörüne kur ve README'ye herkese açık indirme bağlantısını ekle.
 - [x] Herkese açık `bsm447-odev-G211210585` deposunda 5 Kasım ile 15 Aralık 2026 arasında en az 10 farklı gerçek günde en az 10 anlamlı commit oluştur.
 - [ ] Son teslim commit'ini teslim saatine kadar gönder. `node_modules` depoya girmez.
 - [ ] README'ye öğrenci numarasını, konu ve varyantı, ek kuralı, kalıcı veri yöntemini, üç ekran görüntüsünü, APK bağlantısını ve üç ekranı gösteren en fazla bir dakikalık kaydın bağlantısını ekle. API geçici olarak çalışmazsa değerlendirmede bu kayıt kullanılır.
@@ -51,7 +51,7 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 8 | 2 Aralık | Ek kural 4 için iki ekranda da çıkarma onayı. |
 | 9 | 3 Aralık | Kayıt sırasında düğme kilidi, tek çıkarma onayı, Liste'de yeniden deneme ve regresyon testleri. |
 | 10 | 4 Aralık | PatiRehber adı ve pati simgesi, üç ekranın son düzenlemeleri, Expo 58.1.1 ve Android doğrulaması. |
-| 11 | 8 Aralık | EAS `preview` ile APK üretimi, Android kurulum testi, başlatıcı simgesi ve açılış ekranı kontrolü. |
+| 11 | 8–9 Aralık | Ücretsiz EAS `preview` APK'sı, bağımsız Android kurulumu ve başlatıcı simgesi ile açılış ekranı doğrulaması. |
 | 12 | Gün 11 sonrası | Üç ekran görüntüsü ve demo videosu. |
 | 13 | Gün 12 sonrası | README bağlantıları ve son teslim ZIP'i. |
 | 14–20 | 8–14 Aralık | Canlı kodlama hazırlığı ve Ek 3 görevleriyle prova. |
@@ -91,3 +91,7 @@ Android Expo Go ve bilgisayarda yürütülen regresyon testleri, bulunan sorunla
 ## Gün 10 doğrulaması
 
 PatiRehber adı ve simge dosyaları çözümlendi. Expo 58.1.1 ile uyumluluk kontrolleri tamamlandı. Sayaçlar, çevrimdışı kayıtlar, çıkarma onayı ve küçük ekran [test raporunda](test-raporu.md#gün-10) doğrulandı. Android başlatıcı simgesi ve açılış ekranı APK kurulumunda kontrol edilecek.
+
+## Gün 11 doğrulaması
+
+APK 8 Aralık'ta üretildi ve 9 Aralık'ta Android emülatörüne kuruldu. Kurulu uygulamanın başlatıcı simgesi ve açılış ekranı doğrulandı. Expo Go ve Metro kapalıyken üç ekran, kayıtların kalıcılığı ve çıkarma onayı sınandı. [Test raporu](test-raporu.md#gün-11) [APK indirme bağlantısı](https://expo.dev/artifacts/eas/MXaYm9LKmvNAwjm-HGnnooUrQWAAq4ctceUtY-Ssdxs.apk)

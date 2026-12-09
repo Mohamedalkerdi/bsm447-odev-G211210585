@@ -47,6 +47,10 @@ Kurulumu ve bağımlılıkları denetlemek için `npx expo-doctor` ve `npx expo 
 
 PatiRehber'in Android paket kimliği `com.mohamedalkerdi.patirehber`. EAS `preview` profili, Android'e doğrudan kurulabilen bir APK üretir.
 
+[PatiRehber 1.0.0 APK'sını indir](https://expo.dev/artifacts/eas/MXaYm9LKmvNAwjm-HGnnooUrQWAAq4ctceUtY-Ssdxs.apk) · 73,3 MiB
+
+APK'yı Android cihaza veya emülatöre kurup PatiRehber simgesinden açın. Uygulama Expo Go ve Metro olmadan açılır. Irk listesi ve fotoğraflar Dog CEO üzerinden yüklenir. APK, 9 Aralık 2026'da Android API 36 emülatöründe doğrulandı. [Gün 11 test raporu](docs/test-raporu.md#gün-11)
+
 ```sh
 npx --yes eas-cli@latest build --platform android --profile preview
 ```
