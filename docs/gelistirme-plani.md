@@ -19,7 +19,7 @@
 - [x] EAS `preview` ile APK üret, Android emülatörüne kur ve README'ye herkese açık indirme bağlantısını ekle.
 - [x] Herkese açık `bsm447-odev-G211210585` deposunda 5 Kasım ile 15 Aralık 2026 arasında en az 10 farklı gerçek günde en az 10 anlamlı commit oluştur.
 - [ ] Son teslim commit'ini teslim saatine kadar gönder. `node_modules` depoya girmez.
-- [ ] README'ye öğrenci numarasını, konu ve varyantı, ek kuralı, kalıcı veri yöntemini, üç ekran görüntüsünü, APK bağlantısını ve üç ekranı gösteren en fazla bir dakikalık kaydın bağlantısını ekle. API geçici olarak çalışmazsa değerlendirmede bu kayıt kullanılır.
+- [x] README'ye öğrenci numarasını, konu ve varyantı, ek kuralı, kalıcı veri yöntemini, üç ekran görüntüsünü, APK bağlantısını ve üç ekranı gösteren en fazla bir dakikalık kaydın bağlantısını ekle.
 - [ ] Projeyi `G211210585_BSM447.zip` olarak paketle. `node_modules` ve `.expo` klasörlerini çıkar. Tek ZIP dosyasını **15 Aralık 2026 saat 23.59'a kadar** OBİS'e yükle.
 - [ ] **17 Aralık kontrolü.** Öğrenci numarası 5 ile bittiği için randevu saatini OBİS'ten öğren. Çalışan uygulama, açık VS Code projesi, çalışan Expo sunucusu ve şarj aleti ile hazırlan. Beş dakikalık kontrolde üç ekranı ve yeniden başlatma sonrası kayıtları göster, seçilen bir commit'i kod üzerinden anlat ve kurayla gelen görevi 2,5 dakikada yardımsız yap.
 
@@ -52,7 +52,7 @@ Tarihler sonraki oturumlar için öneridir. Her commit o gün tamamlanan ve doğ
 | 9 | 3 Aralık | Kayıt sırasında düğme kilidi, tek çıkarma onayı, Liste'de yeniden deneme ve regresyon testleri. |
 | 10 | 4 Aralık | PatiRehber adı ve pati simgesi, üç ekranın son düzenlemeleri, Expo 58.1.1 ve Android doğrulaması. |
 | 11 | 8–9 Aralık | Ücretsiz EAS `preview` APK'sı, bağımsız Android kurulumu ve başlatıcı simgesi ile açılış ekranı doğrulaması. |
-| 12 | Gün 11 sonrası | Üç ekran görüntüsü ve demo videosu. |
+| 12 | 9 Aralık | Kurulu APK'dan üç ekran görüntüsü ve 50,17 saniyelik tanıtım videosu. |
 | 13 | Gün 12 sonrası | README bağlantıları ve son teslim ZIP'i. |
 | 14–20 | 8–14 Aralık | Canlı kodlama hazırlığı ve Ek 3 görevleriyle prova. |
 
@@ -95,3 +95,7 @@ PatiRehber adı ve simge dosyaları çözümlendi. Expo 58.1.1 ile uyumluluk kon
 ## Gün 11 doğrulaması
 
 APK 8 Aralık'ta üretildi ve 9 Aralık'ta Android emülatörüne kuruldu. Kurulu uygulamanın başlatıcı simgesi ve açılış ekranı doğrulandı. Expo Go ve Metro kapalıyken üç ekran, kayıtların kalıcılığı ve çıkarma onayı sınandı. [Test raporu](test-raporu.md#gün-11) [APK indirme bağlantısı](https://expo.dev/artifacts/eas/MXaYm9LKmvNAwjm-HGnnooUrQWAAq4ctceUtY-Ssdxs.apk)
+
+## Gün 12 doğrulaması
+
+9 Aralık'ta kurulu PatiRehber 1.0.0 APK'sından Liste, Detay ve Kaydedilenler için 1080 × 2400 piksel PNG görüntüleri alındı. 50,17 saniyelik emülatör kaydında arama, Hound'un detayı, kaydetme, uygulama yeniden başlatıldıktan sonra kaydın korunması ve çıkarma işleminin iptal ve onay sonuçları görüldü. GitHub'dan oturum açmadan indirilen video, doğrulanan yerel dosyayla eşleşti. [Ekran görüntüleri](screenshots) [Tanıtım videosu](https://github.com/Mohamedalkerdi/bsm447-odev-G211210585/releases/download/day-12-demo/patirehber-demo.mp4)

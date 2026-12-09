@@ -54,3 +54,11 @@ APK'yı Android cihaza veya emülatöre kurup PatiRehber simgesinden açın. Uyg
 ```sh
 npx --yes eas-cli@latest build --platform android --profile preview
 ```
+
+## Ekran görüntüleri ve demo
+
+| Liste | Detay | Kaydedilenler |
+| --- | --- | --- |
+| <img src="docs/screenshots/liste.png" width="240" alt="Liste ekranı, arama alanı ve alt ırk sayıları"> | <img src="docs/screenshots/detay.png" width="240" alt="Hound detay ekranı, alt ırklar ve köpek fotoğrafları"> | <img src="docs/screenshots/kaydedilenler.png" width="240" alt="Kaydedilenler ekranında Hound, Husky ve Greyhound"> |
+
+Tanıtımda arama, ırk detayı, kaydetme, yeniden açılışta korunan kayıt ve çıkarma onayının iki seçeneği görülür. [Tanıtım videosunu indir (MP4, 50 saniye)](https://github.com/Mohamedalkerdi/bsm447-odev-G211210585/releases/download/day-12-demo/patirehber-demo.mp4)
